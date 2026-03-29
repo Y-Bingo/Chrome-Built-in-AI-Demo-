@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chrome AI 诊断工具</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-50 min-h-screen p-8">
+    <div class="max-w-4xl mx-auto">
+        <h1 class="text-3xl font-bold mb-8">🔍 Chrome Built-in AI 诊断工具</h1>
+        
+        <div id="diagnosticResults" class="space-y-4">
+            <!-- 诊断结果将在这里显示 -->
+        </div>
+        
+        <div class="mt-8 bg-blue-50 rounded-xl p-6">
+            <h2 class="font-semibold mb-4">🛠️ 解决方案</h2>
+            <div id="solutions" class="space-y-3 text-sm">
+                <!-- 解决方案将在这里显示 -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        class DiagnosticTool {
+            constructor() {
+                this.results = [];
+                this.runDiagnostics();
+            }
+
+            async runDiagnostics() {
+                this.checkBrowser();
+                await this.checkAIAPI();
+                await this.checkCapabilities();
+                this.displayResults();
+                this.showSolutions();
+            }
+
+            checkBrowser() {
+                const userAgent = navigator.userAgent;
+                const isChrome = userAgent.includes('Chrome');
+                const chromeVersion = userAgent.match(/Chrome\/(\d+)/)?.[1];
+                
+                this.addResult('浏览器检查', isChrome, 
+                    isChrome ? `Chrome ${chromeVersion}` : '不是 Chrome 浏览器');
+                
+                if (isChrome && chromeVersion) {
+                    const version = parseInt(chromeVersion);
+                    this.addResult('版本检查', version >= 127, 
+                        `版本 ${chromeVersion} ${version >= 127 ? '✅' : '❌ 需要 127+'}`);
+                }
+            }
+
+            async checkAIAPI() {
+                const hasAI = 'ai' in window;
+                const hasLanguageModel = hasAI && 'languageModel' in window.ai;
+                
+                this.addResult('AI API 存在', hasAI, 
+                    hasAI ? 'window.ai 可用' : 'window.ai 不存在');
+                
+                this.addResult('语言模型 API', hasLanguageModel, 
+                    hasLanguageModel ? 'window.ai.languageModel 可用' : '语言模型 API 不可用');
+            }
+
+            async checkCapabilities() {
+                if (!('ai' in window) || !('languageModel' in window.ai)) {
+                    this.addResult('模型能力检查', false, 'API 不可用，无法检查');
+                    return;
+                }
+
+                try {
+                    const capabilities = await window.ai.languageModel.capabilities();
+                    this.addResult('能力检查成功', true, 'API 调用成功');
+                    
+                    const available = capabilities.available;
+                    let status = '';
+                    let success = false;
+                    
+                    switch (available) {
+                        case 'yes':
+                            status = '模型可用 ✅';
+                            success = true;
+                            break;
+                        case 'no':
+                            status = '模型不可用 ❌';
+                            break;
+                        case 'after-download':
+                            status = '需要下载模型 ⏳';
+                            success = true;
+                            break;
+                    }
+                    
+                    this.addResult('模型可用性', success, status);
+                    
+                    // 检查流式支持
+                    const supportsStreaming = capabilities.supportsStreaming;
+                    this.addResult('流式响应支持', supportsStreaming, 
+                        supportsStreaming ? '支持流式响应' : '不支持流式响应');
+                        
+                } catch (error) {
+                    this.addResult('能力检查失败', false, error.message);
+                }
+            }
+
+            addResult(title, success, details) {
+                this.results.push({ title, success, details });
+            }
+
+            displayResults() {
+                const container = document.getElementById('diagnosticResults');
+                container.innerHTML = this.results.map(result => `
+                    <div class="bg-white rounded-lg p-4 border-l-4 ${
+                        result.success ? 'border-green-500' : 'border-red-500'
+                    }">
+                        <div class="flex items-center justify-between">
+                            <h3 class="font-semibold">${result.title}</h3>
+                            <span class="text-2xl">${result.success ? '✅' : '❌'}</span>
+                        </div>
+                        <p class="text-gray-600 mt-2">${result.details}</p>
+                    </div>
+                `).join('');
+            }
+
+            showSolutions() {
+                const container = document.getElementById('solutions');
+                const failedChecks = this.results.filter(r => !r.success);
+                
+                if (failedChecks.length === 0) {
+                    container.innerHTML = '<p class="text-green-700 font-semibold">🎉 所有检查都通过！Chrome AI 应该可以正常工作。</p>';
+                    return;
+                }
+
+                const solutions = this.generateSolutions(failedChecks);
+                container.innerHTML = solutions.map(solution => `
+                    <div class="flex items-start space-x-2">
+                        <span class="text-blue-600 mt-1">•</span>
+                        <div>
+                            <strong>${solution.title}:</strong>
+                            <p class="text-gray-700">${solution.description}</p>
+                            ${solution.code ? `<code class="block bg-gray-100 p-2 rounded mt-1 text-xs">${solution.code}</code>` : ''}
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            generateSolutions(failedChecks) {
+                const solutions = [];
+                
+                failedChecks.forEach(check => {
+                    switch (check.title) {
+                        case '浏览器检查':
+                            solutions.push({
+                                title: '使用 Chrome 浏览器',
+                                description: '请下载并安装最新版本的 Google Chrome 浏览器'
+                            });
+                            break;
+                        case '版本检查':
+                            solutions.push({
+                                title: '更新 Chrome 浏览器',
+                                description: '请更新到 Chrome 127 或更高版本',
+                                code: 'chrome://settings/help'
+                            });
+                            break;
+                        case 'AI API 存在':
+                        case '语言模型 API':
+                            solutions.push({
+                                title: '启用实验性功能',
+                                description: '在 Chrome 中启用 Built-in AI 功能',
+                                code: '1. 打开 chrome://flags\n2. 搜索 "Prompt API for Gemini"\n3. 选择 "Enabled"\n4. 重启浏览器'
+                            });
+                            break;
+                        case '模型可用性':
+                            if (check.details.includes('不可用')) {
+                                solutions.push({
+                                    title: '检查设备支持',
+                                    description: 'Gemini Nano 需要特定的硬件支持，可能您的设备不支持'
+                                });
+                            } else if (check.details.includes('需要下载')) {
+                                solutions.push({
+                                    title: '等待模型下载',
+                                    description: '模型正在后台下载，请稍等几分钟后再试'
+                                });
+                            }
+                            break;
+                    }
+                });
+
+                // 添加通用解决方案
+                solutions.push({
+                    title: '检查组件状态',
+                    description: '查看 Chrome 组件是否正常安装',
+                    code: 'chrome://components'
+                });
+
+                solutions.push({
+                    title: '重启浏览器',
+                    description: '有时候简单的重启可以解决很多问题'
+                });
+
+                return solutions;
+            }
+        }
+
+        // 页面加载后运行诊断
+        document.addEventListener('DOMContentLoaded', () => {
+            new DiagnosticTool();
+        });
+    </script>
+</body>
+</html>

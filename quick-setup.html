@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>快速设置 - Chrome AI</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-50 min-h-screen p-8">
+    <div class="max-w-2xl mx-auto">
+        <h1 class="text-3xl font-bold mb-8">⚡ Chrome AI 快速设置</h1>
+        
+        <div class="bg-white rounded-xl shadow-lg p-6 mb-8">
+            <h2 class="text-xl font-semibold mb-4">📋 操作步骤</h2>
+            
+            <div class="space-y-6">
+                <!-- 步骤 1 -->
+                <div class="border-l-4 border-blue-500 pl-4">
+                    <h3 class="font-semibold mb-2">1️⃣ 打开实验功能页面</h3>
+                    <div class="bg-gray-100 rounded-lg p-4 mb-3">
+                        <code class="text-lg">chrome://flags</code>
+                    </div>
+                    <button onclick="copyToClipboard('chrome://flags')" 
+                            class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600 transition-colors">
+                        📋 复制地址
+                    </button>
+                    <p class="text-sm text-gray-600 mt-2">然后粘贴到浏览器地址栏并按回车</p>
+                </div>
+
+                <!-- 步骤 2 -->
+                <div class="border-l-4 border-green-500 pl-4">
+                    <h3 class="font-semibold mb-2">2️⃣ 搜索 AI 功能</h3>
+                    <div class="bg-gray-100 rounded-lg p-4 mb-3">
+                        <code class="text-lg">Prompt API for Gemini</code>
+                    </div>
+                    <button onclick="copyToClipboard('Prompt API for Gemini')" 
+                            class="bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600 transition-colors">
+                        📋 复制搜索词
+                    </button>
+                    <p class="text-sm text-gray-600 mt-2">在 flags 页面的搜索框中粘贴并搜索</p>
+                </div>
+
+                <!-- 步骤 3 -->
+                <div class="border-l-4 border-purple-500 pl-4">
+                    <h3 class="font-semibold mb-2">3️⃣ 启用功能</h3>
+                    <div class="bg-purple-50 rounded-lg p-4 mb-3">
+                        <p class="text-purple-800 font-semibold">选择 "Enabled"</p>
+                    </div>
+                    <p class="text-sm text-gray-600">点击下拉菜单，选择 "Enabled" 选项</p>
+                </div>
+
+                <!-- 步骤 4 -->
+                <div class="border-l-4 border-red-500 pl-4">
+                    <h3 class="font-semibold mb-2">4️⃣ 重启浏览器</h3>
+                    <div class="bg-red-50 rounded-lg p-4 mb-3">
+                        <p class="text-red-800 font-semibold">点击 "Relaunch" 按钮</p>
+                    </div>
+                    <p class="text-sm text-gray-600">在页面右下角找到重启按钮并点击</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 验证区域 -->
+        <div class="bg-blue-50 rounded-xl p-6">
+            <h2 class="text-xl font-semibold mb-4">✅ 验证设置</h2>
+            <button onclick="window.open('/', '_blank')" 
+                    class="bg-blue-500 text-white px-6 py-2 rounded hover:bg-blue-600 transition-colors mb-4">
+                🧪 测试 AI Demo
+            </button>
+            <div id="testResult"></div>
+        </div>
+
+        <!-- 提示信息 -->
+        <div class="mt-8 bg-yellow-50 rounded-xl p-6">
+            <h3 class="font-semibold text-yellow-800 mb-2">💡 重要提示</h3>
+            <ul class="text-sm text-yellow-700 space-y-2">
+                <li>• chrome://flags 是 Chrome 的内部实验功能页面</li>
+                <li>• 必须手动在地址栏输入，无法通过链接直接跳转</li>
+                <li>• 启用后需要重启浏览器才能生效</li>
+                <li>• Chrome 146+ 版本都支持此功能</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                // 显示复制成功提示
+                const button = event.target;
+                const originalText = button.textContent;
+                button.textContent = '✅ 已复制!';
+                button.classList.add('bg-green-500');
+                
+                setTimeout(() => {
+                    button.textContent = originalText;
+                    button.classList.remove('bg-green-500');
+                }, 2000);
+            }).catch(err => {
+                console.error('复制失败:', err);
+                alert('请手动复制: ' + text);
+            });
+        }
+
+        // 快速检查 AI 支持状态
+        function quickCheck() {
+            const resultDiv = document.getElementById('testResult');
+            const hasAI = 'ai' in window;
+            const hasLanguageModel = hasAI && 'languageModel' in window.ai;
+            
+            if (hasAI && hasLanguageModel) {
+                resultDiv.innerHTML = `
+                    <div class="bg-green-100 border border-green-300 rounded-lg p-4">
+                        <p class="text-green-800 font-semibold">🎉 AI 功能已启用！</p>
+                        <p class="text-green-700 text-sm mt-1">现在可以使用 Chrome Built-in AI 了</p>
+                    </div>
+                `;
+            } else {
+                resultDiv.innerHTML = `
+                    <div class="bg-red-100 border border-red-300 rounded-lg p-4">
+                        <p class="text-red-800 font-semibold">❌ AI 功能未启用</p>
+                        <p class="text-red-700 text-sm mt-1">请按照上述步骤设置 chrome://flags</p>
+                    </div>
+                `;
+            }
+        }
+
+        // 页面加载时自动检查
+        document.addEventListener('DOMContentLoaded', () => {
+            quickCheck();
+        });
+    </script>
+</body>
+</html>

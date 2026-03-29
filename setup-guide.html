@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chrome Built-in AI 设置指南</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-gray-50 min-h-screen p-8">
+    <div class="max-w-4xl mx-auto">
+        <h1 class="text-3xl font-bold mb-8">🚀 Chrome Built-in AI 设置指南</h1>
+
+        <div class="bg-yellow-50 border-l-4 border-yellow-400 p-6 mb-8">
+            <h2 class="font-semibold text-yellow-800 mb-2">⚠️ 当前状态</h2>
+            <p class="text-yellow-700">您的 Chrome 版本 146 支持 Built-in AI，但需要启用实验性功能。</p>
+        </div>
+
+        <div class="space-y-8">
+            <!-- 步骤 1 -->
+            <div class="bg-white rounded-xl shadow-lg p-6">
+                <div class="flex items-center mb-4">
+                    <div
+                        class="bg-blue-500 text-white rounded-full w-8 h-8 flex items-center justify-center font-bold mr-4">
+                        1</div>
+                    <h3 class="text-xl font-semibold">打开实验性功能页面</h3>
+                </div>
+                <p class="text-gray-600 mb-4">在地址栏输入以下地址并按回车：</p>
+                <div class="bg-gray-100 rounded-lg p-4 font-mono text-center">
+                    <code>chrome://flags</code>
+                </div>
+                <button onclick="window.open('chrome://flags', '_blank')"
+                    class="mt-4 bg-blue-500 text-white px-6 py-2 rounded-lg hover:bg-blue-600 transition-colors">
+                    打开 chrome://flags
+                </button>
+            </div>
+
+            <!-- 步骤 2 -->
+            <div class="bg-white rounded-xl shadow-lg p-6">
+                <div class="flex items-center mb-4">
+                    <div
+                        class="bg-blue-500 text-white rounded-full w-8 h-8 flex items-center justify-center font-bold mr-4">
+                        2</div>
+                    <h3 class="text-xl font-semibold">搜索 AI 功能</h3>
+                </div>
+                <p class="text-gray-600 mb-4">在搜索框中输入以下关键词：</p>
+                <div class="bg-gray-100 rounded-lg p-4 font-mono text-center">
+                    <code>Prompt API for Gemini</code>
+                </div>
+                <div class="mt-4 bg-blue-50 rounded-lg p-4">
+                    <p class="text-sm text-blue-800">💡 提示：您也可以搜索 "Built-in AI" 或 "Gemini"</p>
+                </div>
+            </div>
+
+            <!-- 步骤 3 -->
+            <div class="bg-white rounded-xl shadow-lg p-6">
+                <div class="flex items-center mb-4">
+                    <div
+                        class="bg-blue-500 text-white rounded-full w-8 h-8 flex items-center justify-center font-bold mr-4">
+                        3</div>
+                    <h3 class="text-xl font-semibold">启用功能</h3>
+                </div>
+                <p class="text-gray-600 mb-4">找到 "Prompt API for Gemini" 选项，点击下拉菜单选择：</p>
+                <div class="bg-green-50 border-2 border-green-300 rounded-lg p-4">
+                    <div class="flex items-center">
+                        <span class="text-green-600 font-semibold">Enabled</span>
+                        <span class="ml-2 text-green-500">✓</span>
+                    </div>
+                </div>
+                <div class="mt-4 space-y-2">
+                    <p class="text-sm text-gray-600">同时建议启用以下相关功能：</p>
+                    <ul class="text-sm text-gray-600 space-y-1">
+                        <li>• Built-in AI Frontend (如果可用)</li>
+                        <li>• Enable Experimental AI features (如果可用)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 步骤 4 -->
+            <div class="bg-white rounded-xl shadow-lg p-6">
+                <div class="flex items-center mb-4">
+                    <div
+                        class="bg-blue-500 text-white rounded-full w-8 h-8 flex items-center justify-center font-bold mr-4">
+                        4</div>
+                    <h3 class="text-xl font-semibold">重启浏览器</h3>
+                </div>
+                <p class="text-gray-600 mb-4">点击页面右下角的 "Relaunch" 按钮，或手动重启 Chrome：</p>
+                <div class="bg-gray-100 rounded-lg p-4">
+                    <div class="flex items-center space-x-4">
+                        <div class="bg-red-500 text-white px-4 py-2 rounded">Relaunch</div>
+                        <span class="text-gray-600">或关闭所有 Chrome 窗口后重新打开</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 步骤 5 -->
+            <div class="bg-white rounded-xl shadow-lg p-6">
+                <div class="flex items-center mb-4">
+                    <div
+                        class="bg-green-500 text-white rounded-full w-8 h-8 flex items-center justify-center font-bold mr-4">
+                        ✓</div>
+                    <h3 class="text-xl font-semibold">验证设置</h3>
+                </div>
+                <p class="text-gray-600 mb-4">重启后，重新访问我们的 demo 页面：</p>
+                <div class="bg-gray-100 rounded-lg p-4 font-mono text-center">
+                    <code>http://localhost:8000</code>
+                </div>
+                <button onclick="window.open('/', '_blank')"
+                    class="mt-4 bg-green-500 text-white px-6 py-2 rounded-lg hover:bg-green-600 transition-colors">
+                    测试 AI Demo
+                </button>
+            </div>
+        </div>
+
+        <!-- 故障排除 -->
+        <div class="mt-12 bg-red-50 rounded-xl p-6">
+            <h2 class="font-semibold text-red-800 mb-4">🔧 故障排除</h2>
+            <div class="space-y-4">
+                <div>
+                    <h3 class="font-semibold text-red-700">如果仍然无法使用：</h3>
+                    <ul class="text-sm text-red-600 space-y-2 mt-2">
+                        <li>• 检查是否在 Chrome://components 中看到 "Gemini Nano" 组件</li>
+                        <li>• 尝试清除浏览器缓存和数据</li>
+                        <li>• 确保您的设备支持 AI 硬件加速</li>
+                        <li>• 尝试在无痕模式下测试</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-semibold text-red-700">检查组件状态：</h3>
+                    <div class="bg-gray-100 rounded-lg p-4 font-mono text-center mt-2">
+                        <code>chrome://components</code>
+                    </div>
+                    <p class="text-sm text-red-600 mt-2">查找 "Optimization Guide On Device Model" 或类似的 AI 组件</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 快速检查 -->
+        <div class="mt-8 bg-blue-50 rounded-xl p-6">
+            <h2 class="font-semibold text-blue-800 mb-4">🔍 快速检查工具</h2>
+            <button onclick="checkAIAvailability()"
+                class="bg-blue-500 text-white px-6 py-2 rounded-lg hover:bg-blue-600 transition-colors">
+                检查 AI 支持状态
+            </button>
+            <div id="quickCheckResult" class="mt-4"></div>
+        </div>
+    </div>
+
+    <script>
+        function checkAIAvailability() {
+            const resultDiv = document.getElementById('quickCheckResult');
+            let html = '<div class="space-y-2">';
+
+            // 检查基本支持
+            const hasAI = 'ai' in window;
+            const hasLanguageModel = hasAI && 'languageModel' in window.ai;
+
+            html += `<div class="flex items-center space-x-2">
+                <span>${hasAI ? '✅' : '❌'}</span>
+                <span>window.ai 存在</span>
+            </div>`;
+
+            html += `<div class="flex items-center space-x-2">
+                <span>${hasLanguageModel ? '✅' : '❌'}</span>
+                <span>语言模型 API 存在</span>
+            </div>`;
+
+            if (hasAI && hasLanguageModel) {
+                html += '<div class="text-green-600 font-semibold">🎉 AI 功能已启用！</div>';
+            } else {
+                html += '<div class="text-red-600 font-semibold">❌ 请按照上述步骤启用 AI 功能</div>';
+            }
+
+            html += '</div>';
+            resultDiv.innerHTML = html;
+        }
+
+        // 页面加载时自动检查
+        document.addEventListener('DOMContentLoaded', () => {
+            checkAIAvailability();
+        });
+    </script>
+    <script>
+        async function checkAndRun() {
+            console.log("开始检查 AI 功能...");
+            // 1. 检查可用性
+            const availability = await ai.languageModel.availability();
+            console.log("AI 可用性状态:", availability);
+
+            if (availability === 'after-download') {
+                console.warn("模型正在静默更新，请稍等...");
+                return;
+            }
+
+            if (availability === 'readily') {
+                // 2. 创建会话
+                const session = await ai.languageModel.create();
+
+                // 3. 尝试问答
+                const response = await session.prompt("你好，请确认你的身份。");
+                console.log("AI 回复:", response);
+
+                session.destroy();
+            } else {
+                console.error("当前环境不支持。请确认不是在‘无痕模式’下运行。");
+            }
+        }
+
+        checkAndRun();
+    </script>
+</body>
+
+</html>
